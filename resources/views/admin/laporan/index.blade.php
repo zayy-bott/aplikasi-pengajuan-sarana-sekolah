@@ -14,6 +14,7 @@
                     <div class="col-md-3">
                         <label class="form-label">Filter Status</label>
                         <select name="status" class="form-select" onchange="this.form.submit()">
+                            <option value="">-- Semua Status --</option>
                             <option value="belum" {{ request('status') === 'belum' ? 'selected' : '' }}>Belum Diproses
                             </option>
                             <option value="proses" {{ request('status') === 'proses' ? 'selected' : '' }}>Diproses</option>

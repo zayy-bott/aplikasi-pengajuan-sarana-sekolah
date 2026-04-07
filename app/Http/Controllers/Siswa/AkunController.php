@@ -30,6 +30,6 @@ class AkunController extends Controller
 
         return redirect()
         ->route('siswa.akun.edit')
-        ->with('success','Data akunn berhasil diperbarui');
+        ->with('success','Data akun berhasil diperbarui');
     }
 }

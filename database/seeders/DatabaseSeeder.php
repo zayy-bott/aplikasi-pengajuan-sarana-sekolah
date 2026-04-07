@@ -27,24 +27,5 @@ class DatabaseSeeder extends Seeder
             'username' => 'admin',
         ]);
 
-        $kategori = Kategori::factory()->count(5)->create();
-
-        $siswa = Siswa::factory()->count(10)->create();
-
-        $laporan = LaporanPengaduan::factory()
-            ->count(15)
-            ->make()
-            ->each(function ($laporan) use ($siswa, $kategori) {
-                $laporan->siswa_id = $siswa->random()->id;
-                $laporan->kategori_id = $kategori->random()->id;
-                $laporan->save();
-            });
-
-        $laporan->each(function ($laporan) use ($admin) {
-            Aspirasi::factory()->create([
-                'laporan_id' => $laporan->id,
-                'admin_id' => $admin->id,
-            ]);
-        });
     }
 }
