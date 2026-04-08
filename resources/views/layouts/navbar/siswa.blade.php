@@ -1,5 +1,5 @@
-<nav class="navbar navbar-expand-lg bg-light shadow-sm" data-bs-theme="light">
-    <div class="container">
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
         <a href="{{ route('welcome') }}" class="navbar-brand">
             {{ config('app.name') }}
         </a>

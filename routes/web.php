@@ -12,7 +12,8 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\AkunController as AdminAkunController;
 use App\Http\Controllers\Admin\KategoriController;
 use App\Http\Controllers\Admin\LaporanAspirasiController;
-
+use App\Http\Controllers\Admin\SiswaController;
+use App\Http\Controllers\Admin\LokasiController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -49,6 +50,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/akun', [AdminAkunController::class,'index'])->name('akun');
         Route::post('/akun', [AdminAkunController::class,'updateProfile']);
         Route::post('/akun/password', [AdminAkunController::class,'updatePassword'])->name('akun.password');
+        Route::get('/siswa', [SiswaController::class, 'index'])->name('siswa.index');
+        Route::get('/lokasi', [LokasiController::class, 'index'])->name('lokasi.index');
         Route::resource('kategori', KategoriController::class);
         Route::resource('laporan', LaporanAspirasiController::class)
         ->only('index', 'show', 'update');

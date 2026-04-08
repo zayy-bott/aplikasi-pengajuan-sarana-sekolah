@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\facades\Auth;
 use App\Models\LaporanPengaduan;
 use App\Models\Aspirasi;
+use App\Models\Kategori;
 
 
 class LaporanAspirasiController extends Controller
@@ -33,7 +34,13 @@ class LaporanAspirasiController extends Controller
             }
         }
 
+        // Filter berdasarkan kategori
+        if ($request->filled('kategori')) {
+            $query->where('kategori_id', $request->kategori);
+        }
+
         $laporan = $query->paginate(10)->withQueryString();
+        $kategoris = Kategori::all();
         $kepuasan = [
             1 => 'Tidak Puas',
             2 => 'Kurang Puas',
@@ -52,7 +59,7 @@ class LaporanAspirasiController extends Controller
 
             return $item;
         });
-        return view('admin.laporan.index', compact('laporan'));
+        return view('admin.laporan.index', compact('laporan', 'kategoris'));
     }
 
     /**

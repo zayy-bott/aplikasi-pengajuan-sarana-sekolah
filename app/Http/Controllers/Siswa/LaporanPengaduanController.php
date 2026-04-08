@@ -38,14 +38,25 @@ class LaporanPengaduanController extends Controller
             'kategori_id'=> 'required|exists:kategoris,id',
             'ket'=> 'required|string',
             'lokasi'=> 'required|string|max:225',
+            'bukti' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
-        LaporanPengaduan::create([
+        $data = [
             'siswa_id'=>Auth::guard('siswa')->user()->id,
             'kategori_id'=> $request->kategori_id,
             'ket'=>$request->ket,
             'lokasi'=> $request->lokasi,
-        ]);
+        ];
+
+        // Handle file upload
+        if ($request->hasFile('bukti')) {
+            $file = $request->file('bukti');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->storeAs('storage/public/laporan-bukti/', $filename);
+            $data['bukti'] = 'laporan-bukti/' . $filename;
+        }
+
+        LaporanPengaduan::create($data);
 
         return redirect()
         ->route('siswa.dashboard')

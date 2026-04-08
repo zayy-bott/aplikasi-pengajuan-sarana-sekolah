@@ -1,5 +1,5 @@
-<table class="table table-hover mb-0">
-    <thead class="table-light">
+<table class="table table-hover mb-0 table-light">
+    <thead>
         <tr>
             <th>#</th>
             <th>Keterangan Laporan</th>

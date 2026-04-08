@@ -12,6 +12,18 @@
     </li>
 
     <li class="nav-item">
+        <a href="{{ route('admin.siswa.index') }}" class="nav-link">
+            Siswa
+        </a>
+    </li>
+
+
+    <li class="nav-item">
+        <a href="{{ route('admin.lokasi.index') }}" class="nav-link">
+            Lokasi
+        </a>
+    </li>
+    <li class="nav-item">
         <a href="{{ route('admin.laporan.index') }}" class="nav-link">
             Laporan & Aspirasi
         </a>

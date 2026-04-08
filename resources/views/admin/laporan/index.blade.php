@@ -21,6 +21,17 @@
                             <option value="selesai" {{ request('status') === 'selesai' ? 'selected' : '' }}>Selesai</option>
                         </select>
                     </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Filter Kategori</label>
+                        <select name="kategori" class="form-select" onchange="this.form.submit()">
+                            <option value="">-- Semua Kategori --</option>
+                            @foreach ($kategoris as $kategori)
+                                <option value="{{ $kategori->id }}" {{ request('kategori') == $kategori->id ? 'selected' : '' }}>
+                                    {{ $kategori->nama_kategori }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
                     <div class="col-md-2">
                         <a href="{{ route('admin.laporan.index') }}" class="btn  btn-secondary w-100">
                             Reset

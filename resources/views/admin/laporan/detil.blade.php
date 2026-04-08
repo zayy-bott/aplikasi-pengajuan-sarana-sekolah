@@ -25,6 +25,14 @@
                 <th>Lokasi</th>
                 <td>{{ $laporan->lokasi }}</td>
             </tr>
+            @if ($laporan->bukti)
+            <tr>
+                <th>Foto/Bukti</th>
+                <td>
+                    <img src="{{ asset('storage/' . $laporan->bukti) }}" alt="Bukti Laporan" class="img-thumbnail" style="max-width: 300px; max-height: 300px;">
+                </td>
+            </tr>
+            @endif
             <tr>
                 <th>Status Saat Ini</th>
                 <td>

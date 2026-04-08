@@ -1,10 +1,10 @@
 <div class="card shadow-sm">
-    <div class="card-header bg-white">
+    <div class="card-header">
         <strong>Laporan Terbaru</strong>
     </div>
     <div class="card-body">
-        <table class="table table-hover mb-0">
-            <thead class="table-light">
+        <table class="table table-hover mb-0 table-light">
+            <thead>
                 <tr>
                     <th>#</th>
                     <th>Siswa</th>

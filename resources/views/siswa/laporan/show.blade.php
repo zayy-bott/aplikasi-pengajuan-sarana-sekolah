@@ -31,6 +31,15 @@
                             {{ $laporan->ket }}
                         </div>
                     </div>
+                    {{-- bukti foto --}}
+                    @if ($laporan->bukti)
+                        <div class="mb-4">
+                            <div class="text-muted small">Foto/Bukti</div>
+                            <div>
+                                <img src="{{ asset('storage/public/laporan-bukti/' . $laporan->bukti) }}" alt="Bukti Laporan" class="img-thumbnail" style="max-width: 300px; max-height: 300px;">
+                            </div>
+                        </div>
+                    @endif
                     {{-- tentang admin --}}
                     @include('siswa.laporan.tanggapan')
                     {{-- feedback --}}
