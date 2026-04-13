@@ -17,7 +17,7 @@ class LaporanAspirasiController extends Controller
      */
     public function index(Request $request)
     {
-        $query = LaporanPengaduan::with(['kategori', 'aspirasi'])->latest();
+        $query = LaporanPengaduan::with(['kategori', 'lokasi', 'barang', 'aspirasi'])->latest();
 
         if ($request->filled('status')) {
         if ($request->status === 'belum') {
@@ -83,7 +83,7 @@ class LaporanAspirasiController extends Controller
      */
     public function show(LaporanPengaduan $laporan)
     {
-        $laporan->load(['kategori', 'aspirasi']);
+        $laporan->load(['kategori', 'lokasi', 'barang', 'aspirasi']);
 
         $kepuasan = [
             1 => 'Tidak Puas',

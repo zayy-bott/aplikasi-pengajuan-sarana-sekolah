@@ -7,7 +7,10 @@ use App\Models\LaporanPengaduan;
 use Illuminate\Http\Request;
 use App\Models\Aspirasi;
 use App\Models\Kategori;
+use App\Models\Lokasi;
+use App\Models\Barang;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class LaporanPengaduanController extends Controller
 {
@@ -25,8 +28,9 @@ class LaporanPengaduanController extends Controller
     public function create()
     {
         $kategori = Kategori::all();
+        $lokasi = Lokasi::all();
 
-        return view('siswa.laporan.create', compact('kategori'));
+        return view('siswa.laporan.create', compact('kategori', 'lokasi'));
     }
 
     /**
@@ -36,23 +40,26 @@ class LaporanPengaduanController extends Controller
     {
         $request->validate([
             'kategori_id'=> 'required|exists:kategoris,id',
+            'lokasi_id'=> 'required|exists:lokasis,id',
+            'barang_id'=> 'required|exists:barangs,id',
             'ket'=> 'required|string',
-            'lokasi'=> 'required|string|max:225',
             'bukti' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
         $data = [
             'siswa_id'=>Auth::guard('siswa')->user()->id,
             'kategori_id'=> $request->kategori_id,
+            'lokasi_id'=> $request->lokasi_id,
+            'barang_id'=> $request->barang_id,
             'ket'=>$request->ket,
-            'lokasi'=> $request->lokasi,
         ];
 
         // Handle file upload
         if ($request->hasFile('bukti')) {
             $file = $request->file('bukti');
             $filename = time() . '_' . $file->getClientOriginalName();
-            $file->storeAs('storage/public/laporan-bukti/', $filename);
+            // Simpan ke storage/app/public/laporan-bukti
+            Storage::disk('public')->putFileAs('laporan-bukti', $file, $filename);
             $data['bukti'] = 'laporan-bukti/' . $filename;
         }
 
@@ -68,7 +75,7 @@ class LaporanPengaduanController extends Controller
      */
     public function show(LaporanPengaduan $laporan)
     {
-        $laporan->load(['siswa', 'aspirasi', 'kategori']);
+        $laporan->load(['siswa', 'aspirasi', 'kategori', 'lokasi', 'barang']);
 
         return view('siswa.laporan.show',[
             'laporan'=> $laporan

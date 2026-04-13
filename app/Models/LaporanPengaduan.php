@@ -13,8 +13,9 @@ class LaporanPengaduan extends Model
     protected $fillable = [
         "siswa_id",
         "kategori_id",
+        "lokasi_id",
+        "barang_id",
         "ket",
-        "lokasi",
         "bukti",
     ];
 
@@ -26,6 +27,16 @@ class LaporanPengaduan extends Model
     public function kategori()
     {
         return $this->belongsTo(Kategori::class);
+    }
+
+    public function lokasi()
+    {
+        return $this->belongsTo(Lokasi::class);
+    }
+
+    public function barang()
+    {
+        return $this->belongsTo(Barang::class);
     }
 
     public function aspirasi()

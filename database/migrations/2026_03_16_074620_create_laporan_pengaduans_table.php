@@ -18,8 +18,10 @@ return new class extends Migration {
             $table->foreignId('kategori_id')
                 ->constrained('kategoris')
                 ->cascadeOnDelete();
+            $table->foreignId('lokasi_id')
+                ->constrained('lokasis')
+                ->cascadeOnDelete();
             $table->text('ket');
-            $table->string('lokasi');
             $table->timestamps();
         });
     }

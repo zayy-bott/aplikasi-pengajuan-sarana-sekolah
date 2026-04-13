@@ -17,11 +17,25 @@
                             {{ $laporan->kategori->nama_kategori ?? '-' }}
                         </div>
                     </div>
+                    {{-- waktu --}}
+                    <div class="mb-4">
+                        <div class="text-muted small">Waktu Laporan</div>
+                        <div class="fw-semibold">
+                            {{ $laporan->created_at->format('d F Y H:i') }}
+                        </div>
+                    </div>
                     {{-- lokasi --}}
                     <div class="mb-4">
                         <div class="text-muted small">Lokasi Kejadian</div>
                         <div class="fw-semibold">
-                            {{ $laporan->lokasi }}
+                            {{ $laporan->lokasi->nama ?? '-' }}
+                        </div>
+                    </div>
+                    {{-- barang --}}
+                    <div class="mb-4">
+                        <div class="text-muted small">Barang</div>
+                        <div class="fw-semibold">
+                            {{ $laporan->barang->nama ?? '-' }}
                         </div>
                     </div>
                     {{-- keterangan --}}
@@ -36,7 +50,7 @@
                         <div class="mb-4">
                             <div class="text-muted small">Foto/Bukti</div>
                             <div>
-                                <img src="{{ asset('storage/public/laporan-bukti/' . $laporan->bukti) }}" alt="Bukti Laporan" class="img-thumbnail" style="max-width: 300px; max-height: 300px;">
+                                <img src="{{ asset('storage/' . $laporan->bukti) }}" alt="Bukti Laporan" class="img-thumbnail" style="max-width: 300px; max-height: 300px;">
                             </div>
                         </div>
                     @endif

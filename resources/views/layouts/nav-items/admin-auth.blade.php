@@ -23,9 +23,42 @@
             Lokasi
         </a>
     </li>
+
+    <li class="nav-item">
+        <a href="{{ route('admin.barang.index') }}" class="nav-link">
+            Barang
+        </a>
+    </li>
+
     <li class="nav-item">
         <a href="{{ route('admin.laporan.index') }}" class="nav-link">
             Laporan & Aspirasi
+        </a>
+    </li>
+
+    <li class="nav-item dropdown">
+        <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">
+            Laporan
+        </a>
+        <ul class="dropdown-menu">
+            <li>
+                <a class="dropdown-item" href="{{ route('admin.report.daily') }}">
+                    <i class="bi bi-calendar-day me-2"></i>
+                    Laporan Harian
+                </a>
+            </li>
+            <li>
+                <a class="dropdown-item" href="{{ route('admin.report.monthly') }}">
+                    <i class="bi bi-calendar-month me-2"></i>
+                    Laporan Bulanan
+                </a>
+            </li>
+        </ul>
+    </li>
+
+    <li class="nav-item">
+        <a href="{{ route('admin.admin.index') }}" class="nav-link">
+            Admin
         </a>
     </li>
 

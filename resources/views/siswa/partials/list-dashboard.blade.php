@@ -20,7 +20,7 @@
                     </p>
                     <p class="text-muted">
                         Kategori : {{ $item->kategori->nama_kategori ?? '-' }},
-                        Lokasi : {{ $item->lokasi }},
+                        Lokasi : {{ $item->lokasi->nama ?? '-' }},
                         Feedback : {{ $item->feedback }}
                     </p>
                 </td>

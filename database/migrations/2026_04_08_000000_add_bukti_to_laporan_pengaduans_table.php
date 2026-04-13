@@ -11,7 +11,7 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::table('laporan_pengaduans', function (Blueprint $table) {
-            $table->string('bukti')->nullable()->after('lokasi');
+            $table->string('bukti')->nullable();
         });
     }
 

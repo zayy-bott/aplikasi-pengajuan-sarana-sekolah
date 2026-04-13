@@ -18,12 +18,20 @@
                 <td>{{ $laporan->kategori->nama_kategori }}</td>
             </tr>
             <tr>
+                <th>Waktu Laporan</th>
+                <td>{{ $laporan->created_at->format('d F Y H:i') }}</td>
+            </tr>
+            <tr>
                 <th>Laporan</th>
                 <td>{{ $laporan->ket }}</td>
             </tr>
             <tr>
                 <th>Lokasi</th>
-                <td>{{ $laporan->lokasi }}</td>
+                <td>{{ $laporan->lokasi->nama ?? '-' }}</td>
+            </tr>
+            <tr>
+                <th>Barang</th>
+                <td>{{ $laporan->barang->nama ?? '-' }}</td>
             </tr>
             @if ($laporan->bukti)
             <tr>

@@ -14,6 +14,9 @@ use App\Http\Controllers\Admin\KategoriController;
 use App\Http\Controllers\Admin\LaporanAspirasiController;
 use App\Http\Controllers\Admin\SiswaController;
 use App\Http\Controllers\Admin\LokasiController;
+use App\Http\Controllers\Admin\BarangController;
+
+use App\Http\Controllers\Admin\ReportController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -50,10 +53,24 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/akun', [AdminAkunController::class,'index'])->name('akun');
         Route::post('/akun', [AdminAkunController::class,'updateProfile']);
         Route::post('/akun/password', [AdminAkunController::class,'updatePassword'])->name('akun.password');
-        Route::get('/siswa', [SiswaController::class, 'index'])->name('siswa.index');
-        Route::get('/lokasi', [LokasiController::class, 'index'])->name('lokasi.index');
+        Route::resource('siswa', SiswaController::class);
+        Route::resource('admin', \App\Http\Controllers\Admin\AdminController::class);
+        Route::resource('lokasi', LokasiController::class);
+        Route::resource('barang', BarangController::class);
         Route::resource('kategori', KategoriController::class);
         Route::resource('laporan', LaporanAspirasiController::class)
         ->only('index', 'show', 'update');
+        
+        // Report routes
+        Route::get('/report/daily', [ReportController::class, 'daily'])->name('report.daily');
+        Route::get('/report/monthly', [ReportController::class, 'monthly'])->name('report.monthly');
+        Route::get('/report/export-daily', [ReportController::class, 'exportDaily'])->name('report.export-daily');
+        Route::get('/report/export-monthly', [ReportController::class, 'exportMonthly'])->name('report.export-monthly');
     });
+});
+
+// AJAX route untuk get barang by lokasi (untuk siswa yang sudah login)
+Route::middleware('auth:siswa')->group(function () {
+    Route::get('/api/barang-by-lokasi/{lokasiId}', [BarangController::class, 'getByLokasi'])->name('barang.getByLokasi');
+    Route::get('/api/check-duplicate-report/{barangId}', [BarangController::class, 'checkDuplicateReport'])->name('barang.checkDuplicate');
 });

@@ -12,7 +12,7 @@ class DashboardController extends Controller
         $siswa = Auth::guard('siswa')->user();
 
         $laporan = $siswa->laporan()
-        ->with(['kategori', 'aspirasi'])
+        ->with(['kategori', 'lokasi', 'aspirasi'])
         ->latest()
         ->paginate();
 
@@ -29,7 +29,7 @@ class DashboardController extends Controller
             ? $item->aspirasi->status
             :null;
 
-            $nilai = $item->aspirasi->feedback ?? null;
+            $nilai = $item->aspirasi?->feedback ?? null;
             $item->feedback = $nilai
             ? $kepuasan[$nilai] ?? '-'
             : 'Belum ada feedback';
